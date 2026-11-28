@@ -4,65 +4,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>秋日仰望 · 油画里的秋天</title>
-<meta name="description" content="抬头的那一刻，秋天成了一幅油画。金黄的树冠、透亮的蓝天，和 Fan 最喜欢的这张照片。">
+<meta name="description" content="一间只挂一幅画的展厅。抬头的那一刻，秋天成了一幅油画。">
 <style>
-  :root{--ink:#2b1c0d;--paper:#faf3e3;--gold:#e9a13b;--deep:#16283d}
+  :root{
+    --hall:#101c2b;        /* 展厅的深蓝黑 */
+    --hall2:#0b1420;
+    --paper:#f4ead6;       /* 展签的米纸色 */
+    --ink:#1d1508;
+    --gold:#e2a63d;
+    --gold-dim:#b57e22;
+    --serif:"Songti SC","Noto Serif SC","STSong",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+  body{font-family:var(--sans);background:var(--hall);color:var(--paper);overflow-x:hidden}
   img{display:block;max-width:100%}
+  /* 全页颗粒 */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
 
-  /* ---------- Hero ---------- */
-  .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--deep)}
-  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
-  @keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.14) translateY(-1.6%)}}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- 首屏：展厅入口 ---------- */
+  .hero{position:relative;height:100svh;min-height:580px;overflow:hidden;background:var(--hall2)}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 28s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.13) translateY(-1.5%)}}
   #leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .hero-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,30,.28),rgba(10,18,30,0) 34%,rgba(10,18,30,0) 58%,rgba(16,24,36,.55))}
-  .hero-text{position:absolute;left:0;right:0;bottom:9svh;text-align:center;color:#fff;padding:0 22px;animation:rise 1.4s ease both .3s}
-  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-  .hero-text .kicker{letter-spacing:.42em;font-size:12px;opacity:.92;text-indent:.42em}
-  .hero-text h1{font-size:clamp(44px,11vw,86px);font-weight:800;letter-spacing:.06em;margin:12px 0 10px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-  .hero-text p{font-size:clamp(14px,3.8vw,18px);opacity:.95;line-height:1.7}
-  .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.3em;text-indent:.3em;opacity:.85;animation:bob 2.2s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,13,22,.62) 0%,rgba(8,13,22,.12) 46%,rgba(8,13,22,0) 70%),linear-gradient(to top,rgba(8,13,22,.72),rgba(8,13,22,0) 42%)}
+  .hero-meta{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:22px 26px;color:#fff;font-size:11.5px;letter-spacing:.34em;opacity:0;animation:fadein 1.2s ease .9s forwards}
+  .hero-vtext{position:absolute;right:20px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:#fff;font-family:var(--serif);font-size:15px;letter-spacing:.55em;opacity:0;animation:fadein 1.2s ease 1.3s forwards;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+  @keyframes fadein{to{opacity:.92}}
+  .hero-text{position:absolute;left:26px;bottom:8svh;color:#fff;max-width:86vw}
+  .hero-text .no{font-size:12px;letter-spacing:.4em;color:var(--gold);font-weight:700;opacity:0;animation:rise .9s ease .35s forwards}
+  .hero-text h1{font-family:var(--serif);font-size:clamp(58px,15vw,118px);line-height:1.08;font-weight:900;letter-spacing:.03em;margin:10px 0 14px;text-shadow:0 6px 34px rgba(0,0,0,.45)}
+  .hero-text h1 span{display:block;overflow:hidden}
+  .hero-text h1 span i{display:block;font-style:normal;transform:translateY(110%);animation:lineup 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-text h1 span:nth-child(2) i{animation-delay:.14s}
+  @keyframes lineup{to{transform:none}}
+  .hero-text p{font-size:clamp(14px,3.9vw,17px);line-height:1.85;opacity:0;animation:rise 1s ease .8s forwards;max-width:30em}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .scroll-hint{position:absolute;right:26px;bottom:8svh;color:#fff;font-size:11px;letter-spacing:.32em;writing-mode:vertical-rl;opacity:.85;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  @media(max-width:640px){.hero-vtext{display:none}}
 
-  /* ---------- 通用区块 ---------- */
-  section{padding:72px 20px;max-width:980px;margin:0 auto}
-  .sec-kicker{text-align:center;letter-spacing:.4em;text-indent:.4em;font-size:12px;color:#b57e22;font-weight:700}
-  h2{text-align:center;font-size:clamp(26px,6.4vw,40px);margin:12px 0 14px;letter-spacing:.04em}
-  .sec-desc{text-align:center;color:#6b5636;line-height:1.9;font-size:15.5px;max-width:620px;margin:0 auto}
+  /* ---------- 导语：编辑式排版 ---------- */
+  .intro{padding:96px 26px 30px;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:8px}
+  .intro .big{font-family:var(--serif);font-size:clamp(27px,6.8vw,46px);line-height:1.5;font-weight:700;max-width:15em}
+  .intro .big em{font-style:normal;color:var(--gold)}
+  .intro .side{justify-self:end;max-width:340px;color:#cbbd9d;line-height:2;font-size:14.5px;border-top:1px solid rgba(226,166,61,.4);padding-top:16px;margin-top:26px}
+  @media(min-width:760px){.intro{grid-template-columns:1.5fr 1fr;align-items:end}.intro .side{margin-top:0}}
 
-  /* ---------- 对比滑杆 ---------- */
-  .compare{position:relative;margin:34px auto 0;max-width:860px;aspect-ratio:1033/1523;max-height:78svh;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(90,55,5,.28);touch-action:none;user-select:none;-webkit-user-select:none;background:#ddd}
+  /* ---------- 对比：装裱的画 ---------- */
+  .exhibit{padding:64px 26px 90px;max-width:1060px;margin:0 auto}
+  .frame{background:#1a1208;padding:clamp(10px,2.6vw,22px);border:1px solid rgba(226,166,61,.35);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+  .frame-in{border:1px solid rgba(244,234,214,.25);padding:clamp(6px,1.6vw,12px)}
+  .compare{position:relative;aspect-ratio:1033/1523;max-height:76svh;margin:0 auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#222}
   .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-  .compare .oil-wrap{position:absolute;inset:0;overflow:hidden}
-  .compare .oil-wrap img{width:100%;height:100%}
-  .handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.45);transform:translateX(-50%)}
-  .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#8a5c10;font-size:13px;font-weight:700;padding:9px 7px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);white-space:nowrap}
-  .tag{position:absolute;top:14px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(20,16,8,.5);backdrop-filter:blur(4px);padding:6px 12px;border-radius:999px}
+  .handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.5);transform:translateX(-50%)}
+  .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#8a5c10;font-size:13px;font-weight:700;padding:9px 7px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap}
+  .tag{position:absolute;top:14px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(20,16,8,.55);padding:6px 12px;border-radius:999px}
   .tag.left{left:14px}.tag.right{right:14px}
+  .plaque{display:flex;gap:22px;justify-content:space-between;align-items:flex-start;background:var(--paper);color:var(--ink);max-width:520px;margin:30px auto 0;padding:20px 24px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .plaque .t{font-family:var(--serif);font-size:19px;font-weight:800;line-height:1.5}
+  .plaque .d{font-size:12.5px;color:#6d5b39;line-height:1.9;margin-top:4px}
+  .plaque .yr{font-family:var(--serif);font-size:26px;color:var(--gold-dim);font-weight:800;white-space:nowrap}
+  .exhibit .hint{text-align:center;color:#9d8c68;font-size:12.5px;letter-spacing:.22em;margin-top:20px}
 
-  /* ---------- 笔触细节 ---------- */
-  .details{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-  .detail{border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(90,55,5,.2)}
-  .detail .zoom{height:230px;background-image:url('oil.jpg');background-size:320%;transition:transform .8s ease,background-size .8s ease}
-  .detail:hover .zoom,.detail:active .zoom{background-size:420%}
-  .d1 .zoom{background-position:78% 8%}
-  .d2 .zoom{background-position:22% 46%}
-  .d3 .zoom{background-position:60% 88%}
-  .detail figcaption{padding:12px 14px;background:#fff;font-size:13.5px;line-height:1.7;color:#6b5636}
-  .detail figcaption b{color:var(--ink);display:block;font-size:14.5px;margin-bottom:2px}
-  @media(max-width:640px){.details{grid-template-columns:1fr}.detail .zoom{height:200px}}
+  /* ---------- 笔触：错落的编辑行 ---------- */
+  .details{background:var(--paper);color:var(--ink);padding:96px 26px 100px}
+  .details .wrap{max-width:1060px;margin:0 auto}
+  .details h2{font-family:var(--serif);font-size:clamp(34px,8.6vw,58px);font-weight:900;line-height:1.25;max-width:10em}
+  .details h2 em{font-style:normal;color:var(--gold-dim)}
+  .row{display:grid;grid-template-columns:1fr;gap:18px;margin-top:64px;align-items:center}
+  .row .num{font-family:var(--serif);font-size:clamp(64px,14vw,110px);font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--gold-dim);line-height:1}
+  .row .pic{overflow:hidden;box-shadow:0 24px 50px rgba(90,55,5,.25)}
+  .row .pic div{height:250px;background-image:url('oil.jpg');background-size:330%;transition:background-size 1s ease}
+  .row .pic:hover div,.row .pic:active div{background-size:440%}
+  .r1 .pic div{background-position:80% 6%}
+  .r2 .pic div{background-position:18% 48%}
+  .r3 .pic div{background-position:58% 90%}
+  .row .txt h3{font-family:var(--serif);font-size:23px;margin-bottom:8px}
+  .row .txt p{color:#6d5b39;line-height:1.95;font-size:15px;max-width:26em}
+  @media(min-width:760px){
+    .row{grid-template-columns:150px 1.25fr 1fr;gap:30px}
+    .row.flip{grid-template-columns:1fr 1.25fr 150px}
+    .row.flip .num{order:3;text-align:right}
+    .row.flip .txt{order:1}
+    .row.flip .pic{order:2}
+    .r2{margin-left:6%}
+    .r3{margin-right:6%}
+  }
 
-  /* ---------- 沉浸大图 ---------- */
-  .immersive{max-width:none;padding:0;position:relative;overflow:hidden}
-  .immersive img{width:100%;height:82svh;object-fit:cover;transform:scale(1.12);will-change:transform}
-  .immersive .quote{position:absolute;inset:auto 0 8svh 0;text-align:center;color:#fff;padding:0 24px;text-shadow:0 3px 24px rgba(0,0,0,.5)}
-  .immersive .quote .big{font-size:clamp(24px,6.6vw,42px);font-weight:800;letter-spacing:.05em;line-height:1.45}
-  .immersive .quote .small{margin-top:10px;font-size:14px;opacity:.92;letter-spacing:.18em}
+  /* ---------- 沉浸 ---------- */
+  .immersive{position:relative;overflow:hidden}
+  .immersive img{width:100%;height:88svh;object-fit:cover;transform:scale(1.12);will-change:transform}
+  .immersive .quote{position:absolute;left:26px;bottom:9svh;color:#fff;text-shadow:0 3px 26px rgba(0,0,0,.55);max-width:88vw}
+  .immersive .quote .big{font-family:var(--serif);font-size:clamp(28px,7.4vw,50px);font-weight:900;line-height:1.45}
+  .immersive .quote .small{margin-top:12px;font-size:12px;letter-spacing:.34em;opacity:.92}
 
-  footer{padding:44px 20px 54px;text-align:center;color:#8a744e;font-size:13px;line-height:2}
-  footer .name{color:var(--ink);font-weight:700;letter-spacing:.1em}
+  footer{padding:56px 26px 64px;max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end;color:#9d8c68;font-size:12.5px;line-height:2}
+  footer .name{font-family:var(--serif);color:var(--paper);font-size:19px;font-weight:800;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -71,49 +114,79 @@
   <img class="hero-img" src="oil.jpg" alt="油画风格的金黄树冠与蓝天">
   <canvas id="leaves"></canvas>
   <div class="hero-shade"></div>
+  <div class="hero-meta"><span>私人展厅 · 仅此一幅</span><span>NO. 01</span></div>
+  <div class="hero-vtext">秋 · 油画 · 仰望</div>
   <div class="hero-text">
-    <div class="kicker">AUTUMN · OIL PAINTING</div>
-    <h1>秋日仰望</h1>
-    <p>抬头的那一刻，秋天成了一幅油画。<br>金黄的树冠，透亮的蓝天，阳光落在每一片叶子上。</p>
+    <div class="no">AUTUMN CANOPY — 2026</div>
+    <h1><span><i>秋日</i></span><span><i>仰望</i></span></h1>
+    <p>这间页面只挂一幅画。抬头的那一刻，秋天成了一幅油画，金黄的树冠，透亮的蓝天，阳光落在每一片叶子上。</p>
   </div>
-  <div class="scroll-hint">向下滑动 ↓</div>
+  <div class="scroll-hint">向下进入展厅 ↓</div>
 </header>
 
-<section>
-  <div class="sec-kicker">对比</div>
-  <h2>从照片，到油画</h2>
-  <p class="sec-desc">左边是原来的照片，右边是油画版。拖动中间的滑杆，来回看看：叶子的形状还在，只是每一片都变成了厚厚的笔触，天空也像被画笔抹过一样。</p>
-  <div class="compare" id="compare">
-    <img src="photo.jpg" alt="原始照片">
-    <div class="oil-wrap" id="oilWrap"><img src="oil.jpg" alt="油画版"></div>
-    <div class="handle" id="handle"></div>
-    <span class="tag left">照片</span>
-    <span class="tag right">油画</span>
-  </div>
+<section class="intro">
+  <p class="big reveal">有些照片看一眼就过去了，<br>这一张让人<em>想把它挂起来</em>。</p>
+  <p class="side reveal">原作是一张仰拍的照片，阳光把枫叶照得透亮。油画版没有改动构图，只是把每一片叶子换成了厚厚的笔触，天空像被画笔反复抹过。往下走，先看原作和油画的对照，再凑近看细节。</p>
 </section>
 
-<section>
-  <div class="sec-kicker">细节</div>
-  <h2>凑近看笔触</h2>
-  <p class="sec-desc">把画面放大，好看的地方全在细节里。把手指或鼠标停在图上，还能看得更近。</p>
-  <div class="details">
-    <figure class="detail d1"><div class="zoom"></div><figcaption><b>树冠与天空</b>金色是一团一团堆上去的，蓝色从缝隙里透出来。</figcaption></figure>
-    <figure class="detail d2"><div class="zoom"></div><figcaption><b>光的形状</b>阳光最亮的地方近乎白色，像颜料里特意留出的高光。</figcaption></figure>
-    <figure class="detail d3"><div class="zoom"></div><figcaption><b>深秋的层次</b>越往下颜色越深，从亮黄慢慢沉到橙红，秋天在收尾了。</figcaption></figure>
+<section class="exhibit">
+  <div class="frame reveal"><div class="frame-in">
+    <div class="compare" id="compare">
+      <img src="photo.jpg" alt="原始照片">
+      <div id="oilWrap" style="position:absolute;inset:0"><img src="oil.jpg" alt="油画版"></div>
+      <div class="handle" id="handle"></div>
+      <span class="tag left">照片</span>
+      <span class="tag right">油画</span>
+    </div>
+  </div></div>
+  <div class="plaque reveal">
+    <div>
+      <div class="t">《秋日仰望》</div>
+      <div class="d">照片转油画 · 厚涂笔触<br>拖动画上的滑杆，对照原作与油画</div>
+    </div>
+    <div class="yr">2026</div>
+  </div>
+  <p class="hint reveal">拖 动 滑 杆 · 对 照 两 版</p>
+</section>
+
+<section class="details">
+  <div class="wrap">
+    <h2 class="reveal">凑近看，<br>好看的全在<em>笔触</em>里。</h2>
+
+    <div class="row r1 reveal">
+      <div class="num">01</div>
+      <div class="pic"><div></div></div>
+      <div class="txt"><h3>树冠与天空</h3><p>金色是一团一团堆上去的颜料，蓝色从缝隙里透出来。远看是树冠，近看全是画笔来回抹过的痕迹。</p></div>
+    </div>
+
+    <div class="row r2 flip reveal">
+      <div class="num">02</div>
+      <div class="pic"><div></div></div>
+      <div class="txt"><h3>光的形状</h3><p>阳光最亮的地方近乎留白，像画家特意留出的高光。照片里光是照亮，油画里光有了形状。</p></div>
+    </div>
+
+    <div class="row r3 reveal">
+      <div class="num">03</div>
+      <div class="pic"><div></div></div>
+      <div class="txt"><h3>深秋的层次</h3><p>越往下颜色越深，从亮黄慢慢沉到橙红。笔触也跟着变密，像秋天正在收尾，热闹里带一点安静。</p></div>
+    </div>
   </div>
 </section>
 
 <section class="immersive">
   <img id="parallax" src="oil.jpg" alt="油画版全图">
-  <div class="quote">
-    <div class="big">有些秋天，看一眼就够记一年。</div>
+  <div class="quote reveal">
+    <div class="big">有些秋天，<br>看一眼就够记一年。</div>
     <div class="small">AUTUMN CANOPY · 2026</div>
   </div>
 </section>
 
 <footer>
-  <div class="name">秋日仰望 · AUTUMN CANOPY</div>
-  Created by Fan · 2026<br>照片与油画，同一个抬头的瞬间。
+  <div>
+    <div class="name">秋日仰望</div>
+    一间只挂一幅画的展厅
+  </div>
+  <div>Created by Fan · 2026<br>照片与油画，同一个抬头的瞬间。</div>
 </footer>
 
 <script>
@@ -130,24 +203,30 @@
     box.addEventListener('pointercancel',function(){down=false;});
   })();
 
-  // 落叶
+  // 落叶（更克制）
   (function(){
     var cv=document.getElementById('leaves'),ctx=cv.getContext('2d'),W,H,flakes=[];
     function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
     resize();addEventListener('resize',resize);
     var COLORS=['#f6c453','#eda93c','#e08a2e','#ffd97a'];
-    for(var i=0;i<26;i++)flakes.push({x:Math.random(),y:Math.random(),s:4+Math.random()*7,vy:.00035+Math.random()*.0007,ph:Math.random()*6.28,c:COLORS[i%4],r:Math.random()*6.28,vr:(Math.random()-.5)*.02});
-    (function tick(t){
+    for(var i=0;i<18;i++)flakes.push({x:Math.random(),y:Math.random(),s:4+Math.random()*6,vy:.0003+Math.random()*.00055,ph:Math.random()*6.28,c:COLORS[i%4],r:Math.random()*6.28,vr:(Math.random()-.5)*.018});
+    (function tick(){
       ctx.clearRect(0,0,W,H);
       flakes.forEach(function(f){
-        f.y+=f.vy;f.ph+=.012;f.r+=f.vr;
+        f.y+=f.vy;f.ph+=.011;f.r+=f.vr;
         if(f.y>1.03){f.y=-.03;f.x=Math.random();}
         var x=(f.x+Math.sin(f.ph)*.012)*W,y=f.y*H;
-        ctx.save();ctx.translate(x,y);ctx.rotate(f.r);ctx.fillStyle=f.c;ctx.globalAlpha=.85;
+        ctx.save();ctx.translate(x,y);ctx.rotate(f.r);ctx.fillStyle=f.c;ctx.globalAlpha=.8;
         ctx.beginPath();ctx.ellipse(0,0,f.s,f.s*.55,0,0,6.29);ctx.fill();ctx.restore();
       });
       requestAnimationFrame(tick);
     })();
+  })();
+
+  // 滚动显现
+  (function(){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
   })();
 
   // 沉浸图视差
